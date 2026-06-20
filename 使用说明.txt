@@ -1,0 +1,48 @@
+Codex 网络启动器便携安装包
+============================
+
+适用环境
+--------
+- Windows 10/11
+- 已安装 Codex Desktop
+- 使用 Shadowsocks、v2rayN 或青云梯等本地代理软件
+
+安装方法
+--------
+1. 将整个文件夹复制或剪切到目标电脑。
+2. 双击“安装启动器.cmd”。
+3. 安装完成后，桌面会出现：
+   - Codex - Auto Proxy
+   - Codex - Clean Direct
+
+文件会自动安装到当前 Windows 用户的：
+%USERPROFILE%\.codex\scripts\
+
+不需要修改用户名或路径。
+
+使用方法
+--------
+Codex - Auto Proxy
+- 先手动启动代理软件。
+- 再双击此快捷方式。
+- 它会检测当前有效的 HTTP/mixed 代理端口，更新全局 .env，然后重启 Codex。
+
+Codex - Clean Direct
+- 删除 Codex 全局 .env 中的代理变量，保留其他配置。
+- 清除启动进程继承的代理环境变量。
+- 使用 --no-proxy-server 启动 Codex。
+- 不会关闭代理软件，也不会修改 Windows 系统代理。
+
+安全与恢复
+----------
+- 安装器覆盖旧启动脚本前会创建带时间戳的备份。
+- 纯净直连启动器修改 .env 前会备份为：
+  %USERPROFILE%\.codex\.env.direct-launcher.bak
+- 自动代理启动器和纯净直连启动器都会写日志到：
+  %USERPROFILE%\.codex\logs\
+
+注意
+----
+- 请复制整个文件夹，不要只复制“安装启动器.cmd”。
+- 项目目录中的 .env/.evn 不属于本方案。
+- 工作电脑如果有安全策略禁止 PowerShell 或创建快捷方式，需要联系管理员放行。
